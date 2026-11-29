@@ -1,1 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Shekhar Mishra — B.Tech CSE student, beginner developer, and technology enthusiast." />
+  <title>Shekhar Mishra | Personal Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: rgba(255,255,255,.075);
+      --panel-border: rgba(255,255,255,.13);
+      --text: #f7f7fb;
+      --muted: #b7bfd2;
+      --purple: #9b7bff;
+      --pink: #ff70b8;
+      --cyan: #62d9ff;
+      --shadow: 0 24px 70px rgba(0,0,0,.28);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text); background: var(--bg); line-height: 1.6; overflow-x: hidden;
+    }
+    body::before, body::after {
+      content: ""; position: fixed; width: 380px; height: 380px; border-radius: 50%;
+      filter: blur(100px); opacity: .22; z-index: -1; pointer-events: none;
+    }
+    body::before { background: #804dff; top: -130px; left: -130px; }
+    body::after { background: #ff4fa3; right: -150px; top: 38%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(1120px, 90%); margin: auto; }
+    .nav-wrap { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(18px); background: rgba(11,16,32,.72); border-bottom: 1px solid rgba(255,255,255,.08); }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .logo { font-size: 1.15rem; font-weight: 850; letter-spacing: -.7px; }
+    .logo span { color: var(--pink); }
+    .nav-links { display: flex; align-items: center; gap: 25px; color: var(--muted); font-size: .92rem; }
+    .nav-links a:hover { color: white; }
+    .menu-btn { display: none; background: transparent; color: white; border: 1px solid var(--panel-border); border-radius: 10px; padding: 7px 11px; cursor: pointer; }
+    .hero { min-height: 650px; display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 45px; padding: 90px 0 75px; }
+    .eyebrow { display: inline-flex; gap: 9px; align-items: center; color: #d7caff; background: rgba(155,123,255,.12); border: 1px solid rgba(155,123,255,.28); border-radius: 99px; padding: 8px 14px; font-size: .84rem; margin-bottom: 22px; }
+    .dot { width: 8px; height: 8px; background: #75efb1; border-radius: 50%; box-shadow: 0 0 14px #75efb1; }
+    h1 { font-size: clamp(2.8rem, 6vw, 5.3rem); line-height: 1.04; letter-spacing: -3px; margin-bottom: 22px; }
+    .gradient-text { background: linear-gradient(100deg, var(--cyan), var(--purple) 48%, var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-copy { color: var(--muted); max-width: 610px; font-size: 1.08rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 12px 19px; border-radius: 12px; font-weight: 750; border: 1px solid transparent; transition: .25s; cursor: pointer; }
+    .btn-primary { color: #101020; background: linear-gradient(100deg, var(--cyan), #b69aff 55%, var(--pink)); box-shadow: 0 10px 30px rgba(155,123,255,.2); }
+    .btn-secondary { border-color: var(--panel-border); background: var(--panel); color: white; }
+    .btn:hover { transform: translateY(-3px); }
+    .hero-card { position: relative; padding: 28px; border: 1px solid var(--panel-border); border-radius: 28px; background: linear-gradient(145deg, rgba(255,255,255,.12), rgba(255,255,255,.035)); box-shadow: var(--shadow); overflow: hidden; }
+    .hero-card::before { content: ""; position: absolute; width: 190px; height: 190px; background: linear-gradient(135deg,var(--purple),var(--pink)); filter: blur(70px); opacity: .45; right: -50px; top: -60px; }
+    .avatar { width: 116px; height: 116px; border-radius: 28px; display: grid; place-items: center; font-size: 2.6rem; font-weight: 900; color: white; background: linear-gradient(135deg,#5acfff,#9674ff 55%,#ff70b8); margin-bottom: 22px; position: relative; }
+    .hero-card h2 { font-size: 1.5rem; margin-bottom: 4px; position: relative; }
+    .hero-card p { color: var(--muted); position: relative; }
+    .mini-stats { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; margin-top: 24px; position: relative; }
+    .stat { padding: 14px; border-radius: 15px; background: rgba(0,0,0,.2); border: 1px solid rgba(255,255,255,.08); }
+    .stat strong { display: block; font-size: 1.25rem; color: var(--cyan); }
+    .stat span { color: var(--muted); font-size: .8rem; }
+    section { padding: 78px 0; }
+    .section-heading { margin-bottom: 32px; }
+    .section-kicker { text-transform: uppercase; letter-spacing: 2px; color: var(--pink); font-size: .75rem; font-weight: 850; }
+    h2.section-title { font-size: clamp(2rem,4vw,3rem); letter-spacing: -1.3px; margin-top: 5px; }
+    .section-intro { color: var(--muted); max-width: 650px; margin-top: 8px; }
+    .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 22px; }
+    .glass { background: var(--panel); border: 1px solid var(--panel-border); border-radius: 22px; padding: 26px; box-shadow: var(--shadow); }
+    .glass p { color: var(--muted); }
+    .info-list { display: grid; gap: 13px; }
+    .info-row { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,.09); }
+    .info-row:last-child { border: 0; padding: 0; }
+    .info-row span:first-child { color: var(--muted); }
+    .info-row span:last-child { text-align: right; font-weight: 700; }
+    .skills-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 15px; }
+    .skill { text-align: center; padding: 22px 12px; border-radius: 18px; background: var(--panel); border: 1px solid var(--panel-border); transition: .25s; }
+    .skill:hover, .project:hover { transform: translateY(-5px); border-color: rgba(98,217,255,.45); }
+    .skill-icon { font-size: 1.8rem; margin-bottom: 8px; }
+    .skill strong { display: block; }
+    .skill small { color: var(--muted); }
+    .projects-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; }
+    .project { padding: 25px; border-radius: 21px; border: 1px solid var(--panel-border); background: linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.035)); transition: .25s; }
+    .project-tag { display: inline-block; color: #d9ccff; background: rgba(155,123,255,.14); border-radius: 99px; padding: 5px 10px; font-size: .75rem; margin-bottom: 15px; }
+    .project h3 { font-size: 1.25rem; margin-bottom: 8px; }
+    .project p { color: var(--muted); }
+    .project a { display: inline-block; margin-top: 17px; color: var(--cyan); font-weight: 750; }
+    .learning { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .learning span { border: 1px solid var(--panel-border); border-radius: 99px; padding: 7px 12px; color: var(--muted); font-size: .85rem; }
+    .contact-box { text-align: center; padding: 45px 25px; border-radius: 26px; background: linear-gradient(120deg,rgba(98,217,255,.12),rgba(155,123,255,.16),rgba(255,112,184,.12)); border: 1px solid var(--panel-border); }
+    .contact-box p { color: var(--muted); max-width: 570px; margin: 12px auto 23px; }
+    footer { padding: 25px 0 35px; color: var(--muted); font-size: .86rem; text-align: center; border-top: 1px solid rgba(255,255,255,.08); }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 70px; }
+      .hero-card { max-width: 480px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 620px) {
+      .menu-btn { display: block; }
+      .nav-links { display: none; position: absolute; top: 72px; left: 0; right: 0; padding: 20px 5%; background: #11182d; flex-direction: column; align-items: flex-start; border-bottom: 1px solid var(--panel-border); }
+      .nav-links.open { display: flex; }
+      h1 { letter-spacing: -1.8px; }
+      .projects-grid { grid-template-columns: 1fr; }
+      section { padding: 58px 0; }
+      .info-row { flex-direction: column; gap: 3px; }
+      .info-row span:last-child { text-align: left; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav class="container">
+      <a class="logo" href="#home">SHEKHAR<span>.</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </div>
+
+  <main>
+    <header class="container hero" id="home">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> B.Tech CSE Student · Learning & Building</div>
+        <h1>Hi, I'm <span class="gradient-text">Shekhar Mishra.</span><br />Future Software Developer.</h1>
+        <p class="hero-copy">I'm a Computer Science student who enjoys learning how technology works and turning ideas into useful apps and software. I'm currently strengthening my programming fundamentals and building my developer journey one step at a time.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">Explore my work ↗</a>
+          <a class="btn btn-secondary" href="#contact">Contact me</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <div class="avatar" aria-label="SM initials">SM</div>
+        <h2>Curious mind. Builder mindset.</h2>
+        <p>Computer Science & Engineering</p>
+        <div class="mini-stats">
+          <div class="stat"><strong>C++</strong><span>Currently learning</span></div>
+          <div class="stat"><strong>15+ LPA</strong><span>Career ambition</span></div>
+          <div class="stat"><strong>Apps</strong><span>Area of interest</span></div>
+          <div class="stat"><strong>Always</strong><span>Ready to learn</span></div>
+        </div>
+      </aside>
+    </header>
+
+    <section class="container reveal" id="about">
+      <div class="section-heading"><div class="section-kicker">A little about me</div><h2 class="section-title">Building my future in tech.</h2><p class="section-intro">A little curiosity, consistent practice, and a willingness to learn can turn a beginner into a creator.</p></div>
+      <div class="about-grid">
+        <div class="glass"><h3 style="margin-bottom:12px">Who I am</h3><p>I'm Shekhar, a first-year B.Tech student in Computer Science & Engineering. I'm at the beginning of my coding journey, learning the basics of C++ and exploring software development. My goal is to improve through hands-on projects, problem-solving, and continuous learning.</p></div>
+        <div class="glass info-list">
+          <div class="info-row"><span>Education</span><span>B.Tech · CSE Core</span></div>
+          <div class="info-row"><span>Current focus</span><span>C++ & programming basics</span></div>
+          <div class="info-row"><span>Interested in</span><span>Apps & software</span></div>
+          <div class="info-row"><span>Career goal</span><span>Software Developer</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container reveal" id="skills">
+      <div class="section-heading"><div class="section-kicker">What I'm learning</div><h2 class="section-title">My skills & toolkit.</h2><p class="section-intro">I'm growing these skills through coursework, practice, and small experiments.</p></div>
+      <div class="skills-grid">
+        <div class="skill"><div class="skill-icon">💻</div><strong>C++</strong><small>Beginner</small></div>
+        <div class="skill"><div class="skill-icon">🌐</div><strong>HTML</strong><small>Learning</small></div>
+        <div class="skill"><div class="skill-icon">🎨</div><strong>CSS</strong><small>Learning</small></div>
+        <div class="skill"><div class="skill-icon">⚡</div><strong>JavaScript</strong><small>Exploring</small></div>
+        <div class="skill"><div class="skill-icon">🧩</div><strong>Problem Solving</strong><small>Practicing</small></div>
+        <div class="skill"><div class="skill-icon">🔧</div><strong>GitHub</strong><small>Learning</small></div>
+        <div class="skill"><div class="skill-icon">📱</div><strong>App Ideas</strong><small>Interested</small></div>
+        <div class="skill"><div class="skill-icon">📚</div><strong>Learning</strong><small>Every day</small></div>
+      </div>
+    </section>
+
+    <section class="container reveal" id="projects">
+      <div class="section-heading"><div class="section-kicker">Selected work</div><h2 class="section-title">Projects I'm exploring.</h2><p class="section-intro">These are starter project ideas. Replace the demo links with your real GitHub repositories as you complete them.</p></div>
+      <div class="projects-grid">
+        <article class="project"><span class="project-tag">Web Development</span><h3>Personal Portfolio</h3><p>A responsive website to introduce myself, share my skills, and showcase my learning journey.</p><a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a></article>
+        <article class="project"><span class="project-tag">C++ · Beginner</span><h3>Student Utility Program</h3><p>A beginner-friendly C++ project idea for practicing variables, conditions, loops, and functions.</p><a href="https://github.com/" target="_blank" rel="noopener noreferrer">Explore GitHub ↗</a></article>
+      </div>
+      <div class="learning"><span>Currently learning: C++</span><span>Next: JavaScript</span><span>Goal: Build useful projects</span></div>
+    </section>
+
+    <section class="container reveal" id="contact">
+      <div class="contact-box">
+        <div class="section-kicker">Let's connect</div>
+        <h2 class="section-title">Have an idea? Let's talk.</h2>
+        <p>I'm always interested in learning, collaborating on beginner-friendly projects, and connecting with people who enjoy technology.</p>
+        <a class="btn btn-primary" id="emailLink" href="mailto:your-email@example.com">Say hello ✉</a>
+        <div class="learning" style="justify-content:center">
+          <a href="https://github.com/" target="_blank" rel="noopener noreferrer"><span>GitHub ↗</span></a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer"><span>LinkedIn ↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container">© <span id="year"></span> Shekhar Mishra · Made with curiosity and code.</div></footer>
+
+  <script>
+    // Mobile navigation
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    menuBtn.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // Automatically update the footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Reveal sections as they enter the screen
+    const revealItems = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealItems.forEach(item => observer.observe(item));
+    } else {
+      revealItems.forEach(item => item.classList.add("visible"));
+    }
+  </script>
+</body>
+</html>
 
